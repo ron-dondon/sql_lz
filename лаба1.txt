@@ -1,0 +1,85 @@
+--Лабораторная работа №1
+
+CREATE TABLE STUDENTS (
+	STUDENT_ID INT IDENTITY (1,1) NOT NULL,
+	FIRST_NAME NVARCHAR (20),
+	LAST_NAME NVARCHAR (20),
+	SURNAME NVARCHAR (20),
+	BIRTHDATE DATE,
+	GROUPID INT,
+	CONSTRAINT PK_STUDENTS PRIMARY KEY (STUDENT_ID)
+);
+--создаем вторую таблицу
+CREATE TABLE GROUPS (
+	GROUP_ID INT IDENTITY (1,1) NOT NULL,
+	GR_NAME NVARCHAR (20),
+	COURSE INT,
+	CONSTRAINT PK_GROUPS PRIMARY KEY (GROUP_ID)
+);
+--создаем третью таблицу (PLAN подсвечивается, поэтому с двумя А написала)
+CREATE TABLE PLAAN (
+	GROUPID INT,
+	SUBJECTID INT,
+	CONSTRAINT PK_PLAAN PRIMARY KEY (GROUPID,SUBJECTID)
+);
+--создаем четвертую таблицу
+CREATE TABLE SUBJECTS (
+	SUBJECT_ID INT IDENTITY (1,1) NOT NULL,
+	SB_NAME NVARCHAR(50),
+	TIME_HOUR INT,
+	CONSTRAINT PK_SUBJECTS PRIMARY KEY (SUBJECT_ID)
+);
+--создаем связи между табличками
+ALTER TABLE STUDENTS
+ADD CONSTRAINT FK_STUDENTS  
+FOREIGN KEY (GROUPID) REFERENCES GROUPS (GROUP_ID);
+
+ALTER TABLE PLAAN
+ADD CONSTRAINT FK_PLAAN_G
+FOREIGN KEY (GROUPID) REFERENCES GROUPS (GROUP_ID);
+
+ALTER TABLE PLAAN
+ADD CONSTRAINT FK_PLAAN_S
+FOREIGN KEY (SUBJECTID) REFERENCES SUBJECTS (SUBJECT_ID);
+
+--заполняем
+INSERT INTO GROUPS (GR_NAME,COURSE) VALUES
+('ПО135',1),
+('ПО235',2),
+('ПО335',3),
+('ПО134',1);
+
+INSERT INTO SUBJECTS (SB_NAME,TIME_HOUR) VALUES
+('Физика',200),
+('Математика',120),
+('Основы алгоритмизации',70),
+('Проектирование БД',130),
+('Средства визуального программирования',90),
+('Объектно-ориентированное программирование',70);
+
+INSERT INTO STUDENTS (FIRST_NAME,LAST_NAME,SURNAME,BIRTHDATE,GROUPID) VALUES
+('Федоренко','П.','Р.','19971225',1),
+('Зингел','О.',NULL,'19851225',1),
+('Савицкаян','Н.',NULL,'19870922',2),
+('Ковальчук','М.','Е.','19920617',2),
+('Ковриго','Т.','Р.','19920513',3),
+('Шарапо','Н.',NULL,'19920814',3);
+
+--изменения, чтобы студенты, учащиеся в ПО135, числились в ПО134
+UPDATE STUDENTS SET GROUPID=4 WHERE GROUPID=1;
+
+--удаление записи о 135
+DELETE FROM GROUPS WHERE GROUP_ID=1;
+
+--добавление часов
+UPDATE SUBJECTS SET TIME_HOUR= TIME_HOUR+30 WHERE SB_NAME IN ('Средства визуального программирования','Объектно-ориентированное программирование');
+
+--добавляем столбец
+ALTER TABLE SUBJECTS ADD FORM NVARCHAR (7) NOT NULL DEFAULT 'Экзамен';
+
+UPDATE SUBJECTS SET FORM='Зачет' WHERE SB_NAME='Основы алгоритмизации';
+
+--удаление столбца
+ALTER TABLE STUDENTS DROP COLUMN SURNAME;
+
+

@@ -1,0 +1,203 @@
+--Лабораторная работа №2
+
+CREATE TABLE STUD
+(ID INT NOT  NULL IDENTITY(1,1),
+LAST_NAME NVARCHAR(25) NOT NULL,
+F_NAME NVARCHAR(25) NOT NULL,
+S_NAME NVARCHAR(25),
+FORM NVARCHAR(10) NOT NULL DEFAULT 'ОЧНАЯ',
+FACULTY NVARCHAR(10) NOT NULL DEFAULT 'ФПМ',
+YEARR INT  NOT NULL DEFAULT 1,
+ALL_H INT DEFAULT NULL,
+INCLASS_H INT DEFAULT NULL,
+BR_DATE DATE,
+IN_DATE DATE,   
+EXM FLOAT DEFAULT NULL,
+CONSTRAINT PK_STUD PRIMARY KEY (ID)
+);
+INSERT INTO STUD 
+(LAST_NAME,F_NAME,S_NAME,FORM,FACULTY,YEARR,ALL_H,INCLASS_H,BR_DATE,IN_DATE,EXM) VALUES
+(N'Стрынгель',N'К',null,N'заочная',N'ФПК',1,300,100,'19831212','20160901',8),
+(N'Козлова',N'Д',N'Е',N'заочная',N'ФПК',2,300,100,'19831012','20150901',8.4),
+(N'Федоров',N'Н',N'Н',N'заочная',N'ФПК',3,300,100,'19811207','20140901',7),
+(N'Рингель',N'П',N'О',N'заочная',N'ФПК',3,300,100,'19730215','20160901',8),
+(N'Бежик',N'Н',N'Н',N'вечерняя',N'ФПК',1,500,400,'19931211','2016-09-01',4.5),
+(N'Осипчик',N'Н',N'Н',N'вечерняя',N'ФПК',1,500,400,'19831216','20150901',7.7),
+(N'Белый',N'С',N'С',N'вечерняя',N'ФПК',2,450,370,'19870627','20150901',6.7),
+(N'Ботяновский',N'А',N'С',N'вечерняя',N'ФПК',2,450,370,'19870723','20150901',7.6),
+(N'Слободницкий',N'С',N'А',N'вечерняя',N'ФПК',2,450,370,'19870803','20150901',6.7),
+(N'Рогатка',N'П',N'Р',N'очная',N'ФПМ',1,500,450,'19861027','20160901',7.4),
+(N'Федоренко',N'П',N'Р',N'очная',N'ФПМ',1,500,450,'19950426','20160901',5.6),
+(N'Зингель',N'П',N'В',N'очная',N'ФПМ',2,500,450,'19900425','20150901',3.4),
+(N'Михеенок',N'Л',N'Н',N'очная',N'ФПМ',2,500,450,'19890313','20150901',5.3),
+(N'Савицкая',N'Л',N'Н',N'очная',N'ФПМ',3,450,400, '19950705','20140901',7.7),
+(N'Ковальчук',N'О',N'Е',N'заочная',N'ФПМ',1,350,100,'19640523','20160901',7.6),
+(N'Заболотная',N'Л',N'И',N'заочная',N'ФПМ',1,350,100,'19860914','20160901',4.7),
+(N'Ковриго',N'И',null,N'заочная',N'ФПМ',2,360,120,'19920301', '20150901',7.7),
+(N'Шарапо',N'М',null,N'заочная',N'ФПМ',2,360,120,'19970325', '20150901',8.7),
+(N'Сафроненко',N'Н',N'Л',N'заочная',N'ФПМ',3,370,130, '19920525','20140901',7.7),
+(N'Зайцева',N'Т',N'Я',N'заочная',N'ФПМ',3,370,130,'19940725','20140901',5.6);
+
+CREATE TABLE TEACH
+(ID INT NOT  NULL IDENTITY(1,1),
+LAST_NAME NVARCHAR(25) NOT NULL,
+F_NAME NVARCHAR(25) NOT NULL,
+S_NAME NVARCHAR(25),
+SUBJ NVARCHAR(150),
+FORM NVARCHAR(10) NOT NULL DEFAULT 'ОЧНАЯ',
+FACULTY NVARCHAR(10) NOT NULL DEFAULT 'ФПМ',
+YEARR INT DEFAULT 1 NOT NULL,
+HOURSS INT DEFAULT NULL,
+BR_DATE DATE,
+START_WORK_DATE DATE,
+CONSTRAINT PK_TEACH PRIMARY KEY (ID)
+);
+
+INSERT INTO TEACH VALUES
+(N'Скворцов',N'К',null,N'Дифференциальные исчисления',N'очная',N'ФПМ',1,150,'19831212','20160901'),
+(N'Скворцов',N'К',null,N'Геометрия и алгебра',N'очная',N'ФПМ',1,200,'19831212','20160901'),
+(N'Сидоренко',N'Л',N'К',N'Теория вероятности',N'очная',N'ФПМ',1,100,'19831212','20160901'),
+(N'Скворцов',N'К',null,N'Дифференциальные исчисления',N'заочная',N'ФПМ',1,34,'19831212','20160901'),
+(N'Сидоренко',N'Л',N'К',N'Геометрия и алгебра',N'заочная',N'ФПМ',1,50,'19831212','20160901'),
+(N'Сидоренко',N'Л',N'К',N'Теория вероятности',N'заочная',N'ФПМ',1,16,'19831212','20160901'),
+(N'Круглов',N'К',N'Д',N'Теория множеств',N'очная',N'ФПМ',2,150,'19860825','20140901'),
+(N'Круглов',N'К',N'Д',N'Методы численного анализа',N'очная',N'ФПМ',2,150,'19860825','20140901'),
+(N'Загорова',N'К',N'Д',N'Прикладная статистика',N'очная',N'ФПМ',2,150,'19791005','20100901'),
+(N'Круглов',N'К',N'Д',N'Теория множеств',N'заочная',N'ФПМ',2,40,'19860825','20140901'),
+(N'Круглов',N'К',N'Д',N'Методы численного анализа',N'заочная',N'ФПМ',2,40,'19860825','20140901'),
+(N'Загорова',N'К',N'Д',N'Прикладная статистика',N'заочная',N'ФПМ',2,40,'19791005','20100901'),
+(N'Зуров',N'П',null,N'Философия',N'очная',N'ФПМ',3,50,'19780712','20160901'),
+(N'Зуров',N'П',null,N'Социология',N'очная',N'ФПМ',3,50,'19780712','20160901'),
+(N'Сидоренко',N'Л',N'К',N'Методы машинного обучения',N'очная',N'ФПМ',3,150,'19831212','20160901');
+
+--ЧАСТЬ 1
+-- фамилии студентов, в которых присутствуют буквы "б" и/или "о" в любых комбинациях и порядке
+SELECT LAST_NAME  FROM STUD 
+WHERE LAST_NAME LIKE '%б%' OR LAST_NAME LIKE '%о%';
+
+--иностранцы, фамилия которых начинается с К
+SELECT * FROM STUD 
+WHERE LAST_NAME LIKE 'К%' AND S_NAME IS NULL;
+
+--студенты, фамилии которых содержат 8 символов и более
+SELECT * FROM STUD 
+WHERE LEN(LAST_NAME)>=8;
+
+--студенты,фамилии которых содержат или больше, или меньше семи символов, при этом одна из букв фамилии 'а'
+SELECT * FROM STUD 
+WHERE LEN(LAST_NAME)<>7 AND LAST_NAME LIKE '%а%';
+
+-- студенты, учащиеся на ФПМ очном 1 или 2 курсе,отсортированные по полю отчества
+SELECT * FROM STUD 
+WHERE FACULTY LIKE 'ФПМ' AND FORM LIKE 'очная' AND YEARR IN (1, 2)
+ORDER BY S_NAME;
+
+--студенты ФПК на заочном со средним балом успеваемости >6, отсортированные по оценкам в убывающем порядке
+SELECT * FROM STUD 
+WHERE FACULTY LIKE 'ФПК' AND FORM LIKE 'заочная' AND EXM >6
+ORDER BY EXM DESC;
+
+--преподаватели, которые работают на ФПК,отсортированные по алфавиту фамилии в пределах каждой формы обучения
+SELECT * FROM TEACH 
+WHERE FACULTY LIKE 'ФПК'
+ORDER BY FORM,LAST_NAME;
+
+--преподаватели, которые работают на ФПМ,1 курсе и читают дисциплины более 100 часов
+SELECT * FROM TEACH 
+WHERE FACULTY LIKE 'ФПМ' AND YEARR=1 AND HOURSS>100;
+
+--преподаватели-иностранцы, работающие более трех лет
+SELECT * FROM TEACH 
+WHERE S_NAME IS NULL AND DATEDIFF(YEAR, START_WORK_DATE, GETDATE())>3;
+
+-- дисциплины, читаемые для студентов 3 курса ФПМ
+SELECT DISTINCT SUBJ FROM TEACH 
+WHERE FACULTY LIKE 'ФПМ' AND YEARR=3;
+
+--курс, форма обучения, ФИО преподавателя, читаемых на ФПК, число часов по которым больше 100
+SELECT YEARR,FORM,LAST_NAME,F_NAME,S_NAME,SUBJ,HOURSS FROM TEACH 
+WHERE FACULTY LIKE 'ФПК' AND HOURSS >100;
+
+--факультет, курс, форма обучения, Фио преподавателя, которые ведут преподаватели иностранцы
+SELECT FACULTY, YEARR, FORM, LAST_NAME, F_NAME, S_NAME, SUBJ FROM TEACH 
+WHERE S_NAME IS NULL;
+
+--преподаватели,старше 30 лет на начало текущего года
+SELECT LAST_NAME,F_NAME,S_NAME FROM TEACH
+WHERE DATEDIFF(YEAR,BR_DATE,CONCAT(YEAR(GETDATE()), '0101'))>30;
+
+--преподаватели, от 35 до 40 лет на настоящий момент,отсортированные по алфавиту фамилии
+SELECT LAST_NAME,F_NAME,S_NAME  FROM TEACH 
+WHERE DATEDIFF(YEAR, BR_DATE, GETDATE()) BETWEEN 35 AND 40
+ORDER BY LAST_NAME;
+
+-- преподаватели, день рождения у которых в октябре,в порядке возрастания даты рождения
+SELECT LAST_NAME,F_NAME,S_NAME FROM TEACH 
+WHERE MONTH(BR_DATE) = 10
+ORDER BY BR_DATE ASC;
+
+
+
+--ЧАСТЬ 2
+--среднее значение средних баллов за экзамены для студентов заочной форме обучения каждого факультета
+SELECT FACULTY, AVG(EXM) AS AVERAGE_EXM FROM STUD
+WHERE FORM LIKE 'заочная' GROUP BY FACULTY;
+
+--максимальные средние баллы для каждого факультета с учетом курса
+SELECT FACULTY,YEARR, MAX(EXM) AS MAX_EXM FROM STUD
+GROUP BY FACULTY,YEARR;
+
+--список факультетов, среднее значение средних баллов успеваемости на которых больше 7
+SELECT FACULTY, AVG(EXM) AS AVERAGE_EXM FROM STUD
+GROUP BY FACULTY HAVING AVG(EXM) >7
+
+--список курсов с указанием факультета и формы обучения,средний балл успеваемости на которых больше 7.5
+SELECT YEARR,FACULTY,FORM, AVG(EXM) AS AVERAGE_EXM FROM STUD
+GROUP BY YEARR,FACULTY,FORM HAVING AVG(EXM) >7.5;
+
+--минимальное значение средних баллов успеваемости на каждом факультете с привязкой к курсу
+SELECT FACULTY, YEARR, MIN(EXM) AS MIN_EXM FROM STUD
+GROUP BY FACULTY, YEARR;
+
+--перечень факультетов с привязкой к форме минимальное значение средних баллов успеваемости для которых больше 6
+SELECT FACULTY, FORM, MIN(EXM) AS MIN_EXM FROM STUD
+GROUP BY FACULTY, FORM HAVING MIN(EXM) >6;
+
+--количество часов,которое 1 студент ФПК 3-го курса заочной формы обучения тратит на самостоятельную подготовку
+SELECT AVG(ALL_H-INCLASS_H) AS SAMPO FROM STUD
+WHERE FACULTY LIKE 'ФПК' AND YEARR LIKE 3 AND FORM LIKE 'заочная';
+
+--список факультетов, курсов, форм обучения, учась на которых студент  тратит  более 150 часов на сампо
+SELECT FACULTY,YEARR,FORM, AVG(ALL_H - INCLASS_H) AS SAMPO FROM STUD
+GROUP BY FACULTY,YEARR,FORM HAVING AVG(ALL_H - INCLASS_H) >150;
+
+--количество предметов, читаемых каждым преподавателем
+SELECT LAST_NAME,F_NAME,S_NAME, COUNT(DISTINCT SUBJ) AS SUBCOUNT FROM TEACH
+GROUP BY LAST_NAME,F_NAME,S_NAME;
+
+--количество преподавателей, работающих на каждом факультете
+SELECT FACULTY, COUNT(DISTINCT CONCAT(LAST_NAME,F_NAME)) AS TEACHCOUNT FROM TEACH
+GROUP BY FACULTY;
+
+--список предметов с указанием числа часов являющихся максимальным для данного предмета
+SELECT SUBJ, MAX(HOURSS) AS MAX_HOUR FROM TEACH
+GROUP BY SUBJ;
+
+--список преподавателей,читающих более одного предмета
+SELECT LAST_NAME,F_NAME,S_NAME FROM TEACH
+GROUP BY LAST_NAME,F_NAME,S_NAME
+HAVING COUNT(DISTINCT SUBJ) >1;
+
+--номера курсов с привязкой к факультету и указанием суммы часов по всем предметам
+SELECT FACULTY,YEARR, SUM(HOURSS) SUM_HOUR FROM TEACH
+GROUP BY FACULTY,YEARR;
+
+--количество предметов, читаемых на каждом факультете на втором курсе, факультеты-убывающий, курсы-возрастающий
+SELECT FACULTY,YEARR, COUNT(DISTINCT SUBJ) AS SUBCOUNT FROM TEACH
+WHERE YEARR=2
+GROUP BY FACULTY, YEARR ORDER BY FACULTY DESC, YEARR ASC;
+
+--количество предметов, читаемых на каждом факультете преподавателями иностранцами
+SELECT FACULTY, COUNT(DISTINCT SUBJ) AS SUBCOUNT FROM TEACH
+WHERE S_NAME IS NULL
+GROUP BY FACULTY;
